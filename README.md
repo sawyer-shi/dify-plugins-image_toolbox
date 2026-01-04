@@ -62,7 +62,17 @@ A powerful Dify plugin providing comprehensive **local** image processing capabi
 - **Custom Dimensions**: Specify custom width and height in pixels
 - **High Quality**: Uses LANCZOS resampling for best quality
 
-### 3. Image Format Conversion
+### 3. Image Compression
+
+Compress images to reduce file size while maintaining acceptable quality.
+- **Quality Control**: Adjust compression quality (1-100)
+- **Format-Specific Strategies**:
+  - JPG/JPEG/WEBP: Lossy compression with quality parameter
+  - PNG: Lossless optimization (quality >= 90) or palette quantization (quality < 90)
+  - SVG/GIF/ICO: Skip compression with notification
+- **Size Reduction**: Reduce file size while maintaining acceptable quality
+
+### 4. Image Format Conversion
 
 Supports conversion between multiple image formats:
 
@@ -186,7 +196,19 @@ Resize image using pad strategy (object-fit: contain).
   - Standard photo size presets
   - Customizable padding color
 
-### 5. Convert to PNG (convert_to_png)
+### 5. Image Compress (image_compress)
+Compress images to reduce file size.
+- **Parameters**:
+  - `image_file`: The original image file to compress (required)
+  - `quality`: Compression quality (optional, default: 80, range: 1-100)
+- **Features**:
+  - Format-specific compression strategies
+  - JPG/JPEG/WEBP: Lossy compression with quality parameter
+  - PNG: Lossless optimization (quality >= 90) or palette quantization (quality < 90)
+  - SVG/GIF/ICO: Skip compression with notification
+  - Displays input/output format and file size
+
+### 6. Convert to PNG (convert_to_png)
 Convert image to PNG format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -194,15 +216,25 @@ Convert image to PNG format.
   - Preserves transparency
   - Lossless compression
 
-### 6. Convert to JPG (convert_to_jpg)
-Convert image to JPG format.
+### 7. Convert to JPG (convert_to_jpg)
+Convert image to JPG format (.jpg extension).
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
 - **Features**:
+  - Outputs .jpg extension file
   - Transparency handled by compositing over white background
-  - High compression ratio
+  - Displays input/output format and file size
 
-### 7. Convert to WEBP (convert_to_webp)
+### 8. Convert to JPEG (convert_to_jpeg)
+Convert image to JPEG format (.jpeg extension).
+- **Parameters**:
+  - `image_file`: The original image file to convert (required)
+- **Features**:
+  - Outputs .jpeg extension file
+  - Transparency handled by compositing over white background
+  - Displays input/output format and file size
+
+### 9. Convert to WEBP (convert_to_webp)
 Convert image to WEBP format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -210,7 +242,7 @@ Convert image to WEBP format.
   - Preserves transparency
   - Modern format with excellent compression
 
-### 8. Convert to BMP (convert_to_bmp)
+### 10. Convert to BMP (convert_to_bmp)
 Convert image to BMP format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -218,7 +250,7 @@ Convert image to BMP format.
   - Uncompressed format
   - Widely compatible
 
-### 9. Convert to TIFF (convert_to_tiff)
+### 11. Convert to TIFF (convert_to_tiff)
 Convert image to TIFF format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -226,7 +258,7 @@ Convert image to TIFF format.
   - Lossless compression
   - Professional format
 
-### 10. Convert to GIF (convert_to_gif)
+### 12. Convert to GIF (convert_to_gif)
 Convert image to GIF format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -234,7 +266,7 @@ Convert image to GIF format.
   - Animated support
   - Web-friendly format
 
-### 11. Convert to ICO (convert_to_ico)
+### 13. Convert to ICO (convert_to_ico)
 Convert image to ICO format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -242,7 +274,7 @@ Convert image to ICO format.
   - Icon format for Windows
   - Multiple sizes support
 
-### 12. Convert to SVG (convert_to_svg)
+### 14. Convert to SVG (convert_to_svg)
 Convert image to SVG format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
