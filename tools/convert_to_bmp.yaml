@@ -1,0 +1,27 @@
+identity:
+  author: "sawyer-shi"
+  name: "convert_to_bmp"
+  label:
+    en_US: "Convert to BMP"
+    zh_Hans: "图片转换为BMP格式"
+description:
+  human:
+    en_US: "Convert image to BMP format. Transparency will be handled by compositing over white background."
+    zh_Hans: "将图片转换为BMP格式。透明度将通过叠加白色背景处理。"
+  llm: "Convert image to BMP format. Transparency will be handled by compositing over white background."
+class_name: ConvertToBmpTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to convert."
+      zh_Hans: "要转换的原始图片文件。"
+    llm_description: "The original image file to convert."
+extra:
+  python:
+    source: tools/convert_to_bmp.py

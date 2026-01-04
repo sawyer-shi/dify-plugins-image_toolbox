@@ -1,0 +1,27 @@
+identity:
+  author: "sawyer-shi"
+  name: "convert_to_ico"
+  label:
+    en_US: "Convert to ICO"
+    zh_Hans: "图片转换为ICO格式"
+description:
+  human:
+    en_US: "Convert image to Windows ICO format with multiple sizes: 16x16, 32x32, 48x48, 256x256, 512x512."
+    zh_Hans: "将图片转换为Windows ICO格式，包含多种尺寸：16x16、32x32、48x48、256x256、512x512。"
+  llm: "Convert image to Windows ICO format with multiple sizes: 16x16, 32x32, 48x48, 256x256, 512x512."
+class_name: ConvertToIcoTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to convert."
+      zh_Hans: "要转换的原始图片文件。"
+    llm_description: "The original image file to convert."
+extra:
+  python:
+    source: tools/convert_to_ico.py

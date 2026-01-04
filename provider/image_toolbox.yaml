@@ -1,0 +1,27 @@
+identity:
+  author: "sawyer-shi"
+  name: "image_toolbox"
+  label:
+    en_US: "Image Toolbox"
+    zh_Hans: "图片处理工具"
+  description:
+    en_US: "Local Image Processing Tool: Supports adding watermarks (text and icon watermarks), adjusting image dimensions (cropping and expanding images), and converting image formats (jpg, png, webp, bmp, tiff, gif, ico, svg)."
+    zh_Hans: "本地图片处理工具：支持图片加水印(文本水印、图标水印)，图尺寸调整(图片裁剪、图片扩充)，图片格式转换(jpg, png, webp, bmp, tiff, gif, ico, svg)"
+  icon: "icon.png"
+tools:
+  - tools/add_icon_watermark.yaml
+  - tools/add_text_watermark.yaml
+  - tools/image_resize_crop.yaml
+  - tools/image_resize_pad.yaml
+  - tools/convert_to_jpg.yaml
+  - tools/convert_to_jpeg.yaml
+  - tools/convert_to_bmp.yaml
+  - tools/convert_to_png.yaml
+  - tools/convert_to_webp.yaml
+  - tools/convert_to_tiff.yaml
+  - tools/convert_to_gif.yaml
+  - tools/convert_to_ico.yaml
+  - tools/convert_to_svg.yaml
+extra:
+  python:
+    source: provider/image_toolbox.py

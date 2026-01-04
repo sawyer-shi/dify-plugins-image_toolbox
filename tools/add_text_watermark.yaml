@@ -1,0 +1,139 @@
+identity:
+  author: "sawyer-shi"
+  name: "add_text_watermark"
+  label:
+    en_US: "Add Text Watermark"
+    zh_Hans: "图片添加文本水印"
+description:
+  human:
+    en_US: "Add text watermark to images with customizable position, opacity, color, and font size."
+    zh_Hans: "为图片添加文本水印，支持自定义位置、透明度、颜色和字体大小。"
+  llm: "Add text watermark to images with customizable position, opacity, color, and font size."
+class_name: AddTextWatermarkTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to add watermark."
+      zh_Hans: "要添加水印的原始图片文件。"
+    llm_description: "The original image file to add watermark."
+  - name: text
+    label:
+      en_US: "Watermark Text"
+      zh_Hans: "水印文本"
+    type: string
+    required: true
+    form: llm
+    human_description:
+      en_US: "The text content of the watermark."
+      zh_Hans: "水印的文本内容。"
+    llm_description: "The text content of the watermark."
+  - name: position
+    label:
+      en_US: "Position"
+      zh_Hans: "位置"
+    type: select
+    required: false
+    default: "tile"
+    form: llm
+    human_description:
+      en_US: "The position of the watermark."
+      zh_Hans: "水印的位置。"
+    llm_description: "The position of the watermark."
+    options:
+      - label:
+          en_US: "Center"
+          zh_Hans: "中心"
+        value: "center"
+      - label:
+          en_US: "Corners"
+          zh_Hans: "四角"
+        value: "corners"
+      - label:
+          en_US: "Bottom Right"
+          zh_Hans: "右下角"
+        value: "br"
+      - label:
+          en_US: "Bottom Left"
+          zh_Hans: "左下角"
+        value: "bl"
+      - label:
+          en_US: "Top Right"
+          zh_Hans: "右上角"
+        value: "tr"
+      - label:
+          en_US: "Top Left"
+          zh_Hans: "左上角"
+        value: "tl"
+      - label:
+          en_US: "Tile"
+          zh_Hans: "全屏平铺"
+        value: "tile"
+  - name: opacity
+    label:
+      en_US: "Opacity"
+      zh_Hans: "透明度"
+    type: number
+    required: false
+    default: 40
+    min: 0
+    max: 255
+    form: llm
+    human_description:
+      en_US: "The opacity of the watermark (0-255)."
+      zh_Hans: "水印的透明度（0-255）。"
+    llm_description: "The opacity of the watermark (0-255)."
+  - name: color
+    label:
+      en_US: "Color"
+      zh_Hans: "颜色"
+    type: select
+    required: false
+    default: "#808080"
+    form: llm
+    human_description:
+      en_US: "The color of the watermark."
+      zh_Hans: "水印的颜色。"
+    llm_description: "The color of the watermark."
+    options:
+      - label:
+          en_US: "Gray"
+          zh_Hans: "灰色"
+        value: "#808080"
+      - label:
+          en_US: "Red"
+          zh_Hans: "红色"
+        value: "#FF0000"
+      - label:
+          en_US: "Green"
+          zh_Hans: "绿色"
+        value: "#00FF00"
+      - label:
+          en_US: "Blue"
+          zh_Hans: "蓝色"
+        value: "#0000FF"
+      - label:
+          en_US: "Yellow"
+          zh_Hans: "黄色"
+        value: "#FFFF00"
+  - name: font_size
+    label:
+      en_US: "Font Size"
+      zh_Hans: "字体大小"
+    type: number
+    required: false
+    default: 30
+    min: 1
+    form: llm
+    human_description:
+      en_US: "The font size of the watermark."
+      zh_Hans: "水印的字体大小。"
+    llm_description: "The font size of the watermark."
+extra:
+  python:
+    source: tools/add_text_watermark.py

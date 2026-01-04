@@ -1,0 +1,98 @@
+identity:
+  author: "sawyer-shi"
+  name: "image_resize_pad"
+  label:
+    en_US: "Image Resize Pad"
+    zh_Hans: "图片扩充调整"
+description:
+  human:
+    en_US: "Resize image using pad strategy (object-fit: contain). The original image will be fully displayed, and excess area will be filled with background color."
+    zh_Hans: "使用扩充策略调整图片尺寸（类似object-fit: contain）。原图将完整显示，多余区域将填充背景色。"
+  llm: "Resize image using pad strategy (object-fit: contain). The original image will be fully displayed, and excess area will be filled with background color."
+class_name: ImageResizePadTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to resize."
+      zh_Hans: "要调整尺寸的原始图片文件。"
+    llm_description: "The original image file to resize."
+  - name: preset_size
+    label:
+      en_US: "Preset Size"
+      zh_Hans: "预设尺寸"
+    type: select
+    required: false
+    default: "none"
+    form: llm
+    human_description:
+      en_US: "Standard photo sizes based on 300 DPI."
+      zh_Hans: "基于300 DPI的标准证件照尺寸。"
+    llm_description: "Standard photo sizes based on 300 DPI."
+    options:
+      - label:
+          en_US: "None"
+          zh_Hans: "无"
+        value: "none"
+      - label:
+          en_US: "1 Inch (25mm x 35mm)"
+          zh_Hans: "1寸 (25mm x 35mm)"
+        value: "1_inch"
+      - label:
+          en_US: "1 Inch Large (33mm x 48mm)"
+          zh_Hans: "大1寸 (33mm x 48mm)"
+        value: "1_inch_large"
+      - label:
+          en_US: "2 Inch (35mm x 49mm)"
+          zh_Hans: "2寸 (35mm x 49mm)"
+        value: "2_inch"
+      - label:
+          en_US: "2 Inch Small (35mm x 45mm)"
+          zh_Hans: "小2寸 (35mm x 45mm)"
+        value: "2_inch_small"
+  - name: custom_width
+    label:
+      en_US: "Custom Width"
+      zh_Hans: "自定义宽度"
+    type: number
+    required: false
+    default: 0
+    min: 1
+    form: llm
+    human_description:
+      en_US: "Custom width in pixels (required when preset_size is none)."
+      zh_Hans: "自定义宽度，单位像素（当预设尺寸为无时必填）。"
+    llm_description: "Custom width in pixels (required when preset_size is none)."
+  - name: custom_height
+    label:
+      en_US: "Custom Height"
+      zh_Hans: "自定义高度"
+    type: number
+    required: false
+    default: 0
+    min: 1
+    form: llm
+    human_description:
+      en_US: "Custom height in pixels (required when preset_size is none)."
+      zh_Hans: "自定义高度，单位像素（当预设尺寸为无时必填）。"
+    llm_description: "Custom height in pixels (required when preset_size is none)."
+  - name: pad_color
+    label:
+      en_US: "Pad Color"
+      zh_Hans: "填充颜色"
+    type: string
+    required: false
+    default: "#FFFFFF"
+    form: llm
+    human_description:
+      en_US: "Background color for padding (hex code or color name)."
+      zh_Hans: "扩充留白的背景颜色（十六进制代码或颜色名称）。"
+    llm_description: "Background color for padding (hex code or color name)."
+extra:
+  python:
+    source: tools/image_resize_pad.py

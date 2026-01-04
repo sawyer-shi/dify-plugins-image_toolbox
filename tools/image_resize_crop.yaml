@@ -1,0 +1,86 @@
+identity:
+  author: "sawyer-shi"
+  name: "image_resize_crop"
+  label:
+    en_US: "Image Resize Crop"
+    zh_Hans: "图片裁剪调整"
+description:
+  human:
+    en_US: "Resize image using crop strategy (object-fit: cover). The image will fill the target dimensions, and excess will be cropped."
+    zh_Hans: "使用裁剪策略调整图片尺寸（类似object-fit: cover）。图片将填满目标尺寸，多余部分将被裁掉。"
+  llm: "Resize image using crop strategy (object-fit: cover). The image will fill the target dimensions, and excess will be cropped."
+class_name: ImageResizeCropTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to resize."
+      zh_Hans: "要调整尺寸的原始图片文件。"
+    llm_description: "The original image file to resize."
+  - name: preset_size
+    label:
+      en_US: "Preset Size"
+      zh_Hans: "预设尺寸"
+    type: select
+    required: false
+    default: "none"
+    form: llm
+    human_description:
+      en_US: "Standard photo sizes based on 300 DPI."
+      zh_Hans: "基于300 DPI的标准证件照尺寸。"
+    llm_description: "Standard photo sizes based on 300 DPI."
+    options:
+      - label:
+          en_US: "None"
+          zh_Hans: "无"
+        value: "none"
+      - label:
+          en_US: "1 Inch (25mm x 35mm)"
+          zh_Hans: "1寸 (25mm x 35mm)"
+        value: "1_inch"
+      - label:
+          en_US: "1 Inch Large (33mm x 48mm)"
+          zh_Hans: "大1寸 (33mm x 48mm)"
+        value: "1_inch_large"
+      - label:
+          en_US: "2 Inch (35mm x 49mm)"
+          zh_Hans: "2寸 (35mm x 49mm)"
+        value: "2_inch"
+      - label:
+          en_US: "2 Inch Small (35mm x 45mm)"
+          zh_Hans: "小2寸 (35mm x 45mm)"
+        value: "2_inch_small"
+  - name: custom_width
+    label:
+      en_US: "Custom Width"
+      zh_Hans: "自定义宽度"
+    type: number
+    required: false
+    default: 0
+    min: 1
+    form: llm
+    human_description:
+      en_US: "Custom width in pixels (required when preset_size is none)."
+      zh_Hans: "自定义宽度，单位像素（当预设尺寸为无时必填）。"
+    llm_description: "Custom width in pixels (required when preset_size is none)."
+  - name: custom_height
+    label:
+      en_US: "Custom Height"
+      zh_Hans: "自定义高度"
+    type: number
+    required: false
+    default: 0
+    min: 1
+    form: llm
+    human_description:
+      en_US: "Custom height in pixels (required when preset_size is none)."
+      zh_Hans: "自定义高度，单位像素（当预设尺寸为无时必填）。"
+    llm_description: "Custom height in pixels (required when preset_size is none)."
+extra:
+  python:
+    source: tools/image_resize_crop.py

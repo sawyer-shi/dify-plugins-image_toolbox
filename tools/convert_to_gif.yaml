@@ -1,0 +1,27 @@
+identity:
+  author: "sawyer-shi"
+  name: "convert_to_gif"
+  label:
+    en_US: "Convert to GIF"
+    zh_Hans: "图片转换为GIF格式"
+description:
+  human:
+    en_US: "Convert image to GIF format. Image will be converted to 256-color palette mode."
+    zh_Hans: "将图片转换为GIF格式。图片将被转换为256色调色板模式。"
+  llm: "Convert image to GIF format. Image will be converted to 256-color palette mode."
+class_name: ConvertToGifTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to convert."
+      zh_Hans: "要转换的原始图片文件。"
+    llm_description: "The original image file to convert."
+extra:
+  python:
+    source: tools/convert_to_gif.py

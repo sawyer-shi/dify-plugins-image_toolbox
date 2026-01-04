@@ -1,0 +1,46 @@
+version: 0.0.1
+type: plugin
+author: sawyer-shi
+name: image_toolbox
+label:
+  en_US: Image Toolbox
+  zh_Hans: 图片处理工具
+description:
+  en_US: "Local Image Processing Tool: Supports adding watermarks (text and graphic watermarks), adjusting image dimensions (cropping and expanding images), and converting image formats (jpg, png, webp, bmp, tiff, gif, ico, svg)."
+  zh_Hans: "本地图片处理工具：支持图片加水印(文本水印、图表水印)，图尺寸调整(图片裁剪、图片扩充)，图片格式转换(jpg, png, webp, bmp, tiff, gif, ico, svg)"
+icon: icon.png
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/image_toolbox.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-01-02T11:24:16.5854136+08:00
+privacy: PRIVACY.md
+repo: https://github.com/sawyer-shi/dify-plugins-image_toolbox
+verified: false

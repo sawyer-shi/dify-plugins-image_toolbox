@@ -1,0 +1,102 @@
+identity:
+  author: "sawyer-shi"
+  name: "add_icon_watermark"
+  label:
+    en_US: "Add Icon Watermark"
+    zh_Hans: "图片添加图标水印"
+description:
+  human:
+    en_US: "Add icon watermark to images with customizable position, opacity, and scale."
+    zh_Hans: "为图片添加图标水印，支持自定义位置、透明度和缩放比例。"
+  llm: "Add icon watermark to images with customizable position, opacity, and scale."
+class_name: AddIconWatermarkTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The base image file to add watermark."
+      zh_Hans: "要添加水印的底图文件。"
+    llm_description: "The base image file to add watermark."
+  - name: icon_file
+    label:
+      en_US: "Icon File"
+      zh_Hans: "图标文件"
+    type: file
+    required: false
+    form: llm
+    human_description:
+      en_US: "The logo image file for watermark (png or jpg recommended)."
+      zh_Hans: "用于水印的logo图片文件（推荐png或jpg格式）。"
+    llm_description: "The logo image file for watermark (png or jpg recommended)."
+  - name: icon_url
+    label:
+      en_US: "Icon URL"
+      zh_Hans: "图标URL"
+    type: string
+    required: false
+    form: llm
+    human_description:
+      en_US: "The URL of the logo image for watermark."
+      zh_Hans: "用于水印的logo图片URL。"
+    llm_description: "The URL of the logo image for watermark."
+  - name: scale
+    label:
+      en_US: "Scale"
+      zh_Hans: "缩放比例"
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 100
+    form: llm
+    human_description:
+      en_US: "The scale of the logo (percentage of base image width)."
+      zh_Hans: "logo的缩放比例（占底图宽度的百分比）。"
+    llm_description: "The scale of the logo (percentage of base image width)."
+  - name: position
+    label:
+      en_US: "Position"
+      zh_Hans: "位置"
+    type: select
+    required: false
+    default: "bottom_right"
+    form: llm
+    human_description:
+      en_US: "The position of the watermark."
+      zh_Hans: "水印的位置。"
+    llm_description: "The position of the watermark."
+    options:
+      - label:
+          en_US: "Center"
+          zh_Hans: "中心"
+        value: "center"
+      - label:
+          en_US: "Top Left"
+          zh_Hans: "左上角"
+        value: "top_left"
+      - label:
+          en_US: "Bottom Right"
+          zh_Hans: "右下角"
+        value: "bottom_right"
+  - name: opacity
+    label:
+      en_US: "Opacity"
+      zh_Hans: "透明度"
+    type: number
+    required: false
+    default: 200
+    min: 0
+    max: 255
+    form: llm
+    human_description:
+      en_US: "The opacity of the watermark (0-255)."
+      zh_Hans: "水印的透明度（0-255）。"
+    llm_description: "The opacity of the watermark (0-255)."
+extra:
+  python:
+    source: tools/add_icon_watermark.py
