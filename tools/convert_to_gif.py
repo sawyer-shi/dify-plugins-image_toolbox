@@ -21,9 +21,8 @@ class ConvertToGifTool(Tool):
 
             image = Image.open(BytesIO(image_file.blob))
             image = image.convert('P', palette=Image.Palette.ADAPTIVE)
-            image.format = 'GIF'
 
-            yield from create_output(self, image, image_file, "Image converted to GIF successfully.")
+            yield from create_output(self, image, image_file, "Image converted to GIF successfully.", "GIF")
 
         except Exception as e:
             yield self.create_text_message(f"Failed to convert to GIF: {str(e)}")

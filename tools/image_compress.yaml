@@ -1,0 +1,39 @@
+identity:
+  author: "sawyer-shi"
+  name: "image_compress"
+  label:
+    en_US: "Compress Image"
+    zh_Hans: "图片压缩"
+description:
+  human:
+    en_US: "Compress image with intelligent format-based strategies. Supports JPEG, PNG, WEBP, BMP, TIFF formats. For PNG, uses quantization when quality < 90. Skips compression for SVG, GIF, ICO formats to preserve data integrity."
+    zh_Hans: "使用基于格式的智能策略压缩图片。支持JPEG、PNG、WEBP、BMP、TIFF格式。对于PNG，当质量<90时使用量化。跳过SVG、GIF、ICO格式的压缩以保持数据完整性。"
+  llm: "Compress image with intelligent format-based strategies. Supports JPEG, PNG, WEBP, BMP, TIFF formats. For PNG, uses quantization when quality < 90. Skips compression for SVG, GIF, ICO formats to preserve data integrity."
+class_name: ImageCompressTool
+parameters:
+  - name: image_file
+    label:
+      en_US: "Image File"
+      zh_Hans: "图片文件"
+    type: file
+    required: true
+    form: llm
+    human_description:
+      en_US: "The original image file to compress."
+      zh_Hans: "要压缩的原始图片文件。"
+    llm_description: "The original image file to compress."
+  - name: quality
+    label:
+      en_US: "Quality"
+      zh_Hans: "质量"
+    type: number
+    required: false
+    default: 80
+    form: form
+    human_description:
+      en_US: "Compression quality (1-100). Higher values mean better quality but larger file size. For PNG: >=90 uses lossless optimization, <90 uses quantization."
+      zh_Hans: "压缩质量(1-100)。值越高质量越好但文件越大。对于PNG：>=90使用无损优化，<90使用量化。"
+    llm_description: "Compression quality (1-100). Higher values mean better quality but larger file size. For PNG: >=90 uses lossless optimization, <90 uses quantization."
+extra:
+  python:
+    source: tools/image_compress.py

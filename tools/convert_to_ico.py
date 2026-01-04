@@ -24,12 +24,18 @@ class ConvertToIcoTool(Tool):
             image.save(buffer, format='ICO', sizes=sizes)
             buffer.seek(0)
 
-            yield self.create_text_message("Image converted to ICO successfully.")
+            original_size_mb = len(image_file.blob) / (1024 * 1024)
+            output_size_mb = len(buffer.getvalue()) / (1024 * 1024)
+
+            yield self.create_text_message(f"Image converted to ICO successfully.\n\nInput: Format={image_file.mime_type.split('/')[-1].upper()}, Size={original_size_mb:.2f}M\nOutput: Format=ICO, Size={output_size_mb:.2f}M")
             yield self.create_json_message({
                 "width": image.width,
                 "height": image.height,
                 "format": "ICO",
-                "sizes": sizes
+                "sizes": sizes,
+                "original_format": image_file.mime_type.split('/')[-1].upper(),
+                "original_size_mb": round(original_size_mb, 2),
+                "output_size_mb": round(output_size_mb, 2)
             })
             yield self.create_blob_message(
                 blob=buffer.read(),

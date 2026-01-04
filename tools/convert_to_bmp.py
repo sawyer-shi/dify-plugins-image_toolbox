@@ -21,9 +21,8 @@ class ConvertToBmpTool(Tool):
 
             image = Image.open(BytesIO(image_file.blob))
             image = handle_transparency(image)
-            image.format = 'BMP'
 
-            yield from create_output(self, image, image_file, "Image converted to BMP successfully.")
+            yield from create_output(self, image, image_file, "Image converted to BMP successfully.", "BMP")
 
         except Exception as e:
             yield self.create_text_message(f"Failed to convert to BMP: {str(e)}")

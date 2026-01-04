@@ -20,9 +20,8 @@ class ConvertToTiffTool(Tool):
                 return
 
             image = Image.open(BytesIO(image_file.blob))
-            image.format = 'TIFF'
 
-            yield from create_output(self, image, image_file, "Image converted to TIFF successfully.")
+            yield from create_output(self, image, image_file, "Image converted to TIFF successfully.", "TIFF")
 
         except Exception as e:
             yield self.create_text_message(f"Failed to convert to TIFF: {str(e)}")
