@@ -30,7 +30,7 @@ def get_target_size(tool_parameters: dict[str, Any]) -> tuple[int, int]:
         raise ValueError("Must provide either a Preset Size or Custom Dimensions.")
 
 
-def create_output(tool: Tool, image: Image.Image, original_file: File, message: str, output_format: str = None) -> Generator[ToolInvokeMessage]:
+def create_output(tool: Tool, image: Image.Image, original_file: File, message: str, output_format: str = None, file_extension: str = None) -> Generator[ToolInvokeMessage]:
     """Create standard Dify output messages"""
     buffer = BytesIO()
     image_format = output_format or image.format or 'PNG'
@@ -39,6 +39,15 @@ def create_output(tool: Tool, image: Image.Image, original_file: File, message: 
 
     original_size_mb = len(original_file.blob) / (1024 * 1024)
     output_size_mb = len(buffer.getvalue()) / (1024 * 1024)
+
+    if file_extension is None:
+        file_extension = image_format.lower()
+        if file_extension == 'jpeg':
+            file_extension = 'jpg'
+
+    mime_type = f"image/{file_extension}"
+    if file_extension == 'jpg':
+        mime_type = 'image/jpeg'
 
     yield tool.create_text_message(f"{message}\n\nInput: Format={original_file.mime_type.split('/')[-1].upper()}, Size={original_size_mb:.2f}M\nOutput: Format={image_format}, Size={output_size_mb:.2f}M")
     yield tool.create_json_message({
@@ -52,8 +61,8 @@ def create_output(tool: Tool, image: Image.Image, original_file: File, message: 
     yield tool.create_blob_message(
         blob=buffer.read(),
         meta={
-            "filename": f"{original_file.filename.rsplit('.', 1)[0]}.{image_format.lower()}",
-            "mime_type": f"image/{image_format.lower()}"
+            "filename": f"{original_file.filename.rsplit('.', 1)[0]}.{file_extension}",
+            "mime_type": mime_type
         }
     )
 

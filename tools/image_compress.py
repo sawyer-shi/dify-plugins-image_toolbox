@@ -24,7 +24,46 @@ class ImageCompressTool(Tool):
             image = Image.open(BytesIO(image_file.blob))
             image = ImageOps.exif_transpose(image)
 
-            original_format = image.format or 'UNKNOWN'
+            original_format = image.format
+            if not original_format:
+                mime_type = image_file.mime_type.lower()
+                if 'jpeg' in mime_type or 'jpg' in mime_type:
+                    original_format = 'JPEG'
+                elif 'png' in mime_type:
+                    original_format = 'PNG'
+                elif 'webp' in mime_type:
+                    original_format = 'WEBP'
+                elif 'gif' in mime_type:
+                    original_format = 'GIF'
+                elif 'bmp' in mime_type:
+                    original_format = 'BMP'
+                elif 'tiff' in mime_type:
+                    original_format = 'TIFF'
+                elif 'ico' in mime_type:
+                    original_format = 'ICO'
+                elif 'svg' in mime_type:
+                    original_format = 'SVG'
+                else:
+                    filename_lower = image_file.filename.lower()
+                    if filename_lower.endswith('.jpg') or filename_lower.endswith('.jpeg'):
+                        original_format = 'JPEG'
+                    elif filename_lower.endswith('.png'):
+                        original_format = 'PNG'
+                    elif filename_lower.endswith('.webp'):
+                        original_format = 'WEBP'
+                    elif filename_lower.endswith('.gif'):
+                        original_format = 'GIF'
+                    elif filename_lower.endswith('.bmp'):
+                        original_format = 'BMP'
+                    elif filename_lower.endswith('.tiff') or filename_lower.endswith('.tif'):
+                        original_format = 'TIFF'
+                    elif filename_lower.endswith('.ico'):
+                        original_format = 'ICO'
+                    elif filename_lower.endswith('.svg'):
+                        original_format = 'SVG'
+                    else:
+                        original_format = 'PNG'
+
             original_size_mb = len(image_file.blob) / (1024 * 1024)
 
             buffer = BytesIO()
