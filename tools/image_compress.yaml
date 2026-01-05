@@ -28,7 +28,7 @@ parameters:
       zh_Hans: "质量"
     type: number
     required: false
-    default: 80
+    default: 90
     form: form
     human_description:
       en_US: "Compression quality (1-100). Higher values mean better quality but larger file size. For PNG: >=90 uses lossless optimization, <90 uses quantization."

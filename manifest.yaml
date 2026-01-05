@@ -6,8 +6,8 @@ label:
   en_US: Image Toolbox
   zh_Hans: 图片处理工具
 description:
-  en_US: "Local Image Processing Tool: Supports adding watermarks (text and icon watermarks), adjusting image dimensions (cropping and expanding images), image compression, and converting image formats (jpg, png, webp, bmp, tiff, gif, ico, svg)."
-  zh_Hans: "本地图片处理工具：支持图片加水印(文本水印、图标水印)，图尺寸调整(图片裁剪、图片扩充)，图片压缩，图片格式转换(jpg, png, webp, bmp, tiff, gif, ico, svg)"
+  en_US: "Local Image Processing Tool: Supports image compression, adding watermarks (text and icon watermarks), adjusting image dimensions (cropping and expanding images), and converting image formats (jpg, png, webp, bmp, tiff, gif, ico, svg)."
+  zh_Hans: "本地图片处理工具：支持图片压缩，图片加水印(文本水印、图标水印)，图尺寸调整(图片裁剪、图片扩充)，图片格式转换(jpg, png, webp, bmp, tiff, gif, ico, svg)"
 icon: icon.png
 resource:
   memory: 268435456

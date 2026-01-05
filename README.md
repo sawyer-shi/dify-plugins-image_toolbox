@@ -113,7 +113,19 @@ Supports conversion between multiple image formats:
 
 The plugin provides the following tools:
 
-### 1. Add Text Watermark (add_text_watermark)
+### 1. Image Compress (image_compress)
+Compress images to reduce file size.
+- **Parameters**:
+  - `image_file`: The original image file to compress (required)
+  - `quality`: Compression quality (optional, default: 80, range: 1-100)
+- **Features**:
+  - Format-specific compression strategies
+  - JPG/JPEG/WEBP: Lossy compression with quality parameter
+  - PNG: Lossless optimization (quality >= 90) or palette quantization (quality < 90)
+  - SVG/GIF/ICO: Skip compression with notification
+  - Displays input/output format and file size
+
+### 2. Add Text Watermark (add_text_watermark)
 Add customizable text watermarks to images.
 - **Parameters**:
   - `image_file`: The original image file to add watermark (required)
@@ -140,7 +152,7 @@ Add customizable text watermarks to images.
   - Multiple positioning options
   - Adjustable opacity and color
 
-### 2. Add Icon Watermark (add_icon_watermark)
+### 3. Add Icon Watermark (add_icon_watermark)
 Add icon or logo watermarks to images.
 - **Parameters**:
   - `image_file`: The base image file to add watermark (required)
@@ -158,7 +170,7 @@ Add icon or logo watermarks to images.
   - Multiple positioning options
   - Maintains icon transparency
 
-### 3. Image Resize Crop (image_resize_crop)
+### 4. Image Resize Crop (image_resize_crop)
 Resize image using crop strategy (object-fit: cover).
 - **Parameters**:
   - `image_file`: The original image file to resize (required)
@@ -176,7 +188,7 @@ Resize image using crop strategy (object-fit: cover).
   - High-quality LANCZOS resampling
   - Standard photo size presets
 
-### 4. Image Resize Pad (image_resize_pad)
+### 5. Image Resize Pad (image_resize_pad)
 Resize image using pad strategy (object-fit: contain).
 - **Parameters**:
   - `image_file`: The original image file to resize (required)
@@ -196,27 +208,7 @@ Resize image using pad strategy (object-fit: contain).
   - Standard photo size presets
   - Customizable padding color
 
-### 5. Image Compress (image_compress)
-Compress images to reduce file size.
-- **Parameters**:
-  - `image_file`: The original image file to compress (required)
-  - `quality`: Compression quality (optional, default: 80, range: 1-100)
-- **Features**:
-  - Format-specific compression strategies
-  - JPG/JPEG/WEBP: Lossy compression with quality parameter
-  - PNG: Lossless optimization (quality >= 90) or palette quantization (quality < 90)
-  - SVG/GIF/ICO: Skip compression with notification
-  - Displays input/output format and file size
-
-### 6. Convert to PNG (convert_to_png)
-Convert image to PNG format.
-- **Parameters**:
-  - `image_file`: The original image file to convert (required)
-- **Features**:
-  - Preserves transparency
-  - Lossless compression
-
-### 7. Convert to JPG (convert_to_jpg)
+### 6. Convert to JPG (convert_to_jpg)
 Convert image to JPG format (.jpg extension).
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -225,7 +217,7 @@ Convert image to JPG format (.jpg extension).
   - Transparency handled by compositing over white background
   - Displays input/output format and file size
 
-### 8. Convert to JPEG (convert_to_jpeg)
+### 7. Convert to JPEG (convert_to_jpeg)
 Convert image to JPEG format (.jpeg extension).
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
@@ -234,21 +226,29 @@ Convert image to JPEG format (.jpeg extension).
   - Transparency handled by compositing over white background
   - Displays input/output format and file size
 
-### 9. Convert to WEBP (convert_to_webp)
-Convert image to WEBP format.
-- **Parameters**:
-  - `image_file`: The original image file to convert (required)
-- **Features**:
-  - Preserves transparency
-  - Modern format with excellent compression
-
-### 10. Convert to BMP (convert_to_bmp)
+### 8. Convert to BMP (convert_to_bmp)
 Convert image to BMP format.
 - **Parameters**:
   - `image_file`: The original image file to convert (required)
 - **Features**:
   - Uncompressed format
   - Widely compatible
+
+### 9. Convert to PNG (convert_to_png)
+Convert image to PNG format.
+- **Parameters**:
+  - `image_file`: The original image file to convert (required)
+- **Features**:
+  - Preserves transparency
+  - Lossless compression
+
+### 10. Convert to WEBP (convert_to_webp)
+Convert image to WEBP format.
+- **Parameters**:
+  - `image_file`: The original image file to convert (required)
+- **Features**:
+  - Preserves transparency
+  - Modern format with excellent compression
 
 ### 11. Convert to TIFF (convert_to_tiff)
 Convert image to TIFF format.
