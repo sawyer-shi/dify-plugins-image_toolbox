@@ -17,6 +17,8 @@
 1. 从 Dify 应用市场下载 image_toolbox 插件
 2. 在您的 Dify 环境中安装插件
 3. 立即开始处理您的图片
+<img width="374" height="1154" alt="Chinese" src="https://github.com/user-attachments/assets/93fef92f-e98e-43ab-adc3-75902111f856" />
+<img width="348" height="1282" alt="English" src="https://github.com/user-attachments/assets/28f820e6-c1c4-461e-a13e-2055f8ea6455" />
 
 ## 核心特性
 
