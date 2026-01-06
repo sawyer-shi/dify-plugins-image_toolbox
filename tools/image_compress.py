@@ -94,24 +94,45 @@ class ImageCompressTool(Tool):
             buffer.seek(0)
             output_size_mb = len(buffer.getvalue()) / (1024 * 1024)
 
-            yield self.create_text_message(f"{compression_note}.\n\nInput: Format={original_format}, Size={original_size_mb:.2f}M\nOutput: Format={original_format}, Size={output_size_mb:.2f}M")
-            yield self.create_json_message({
-                "width": image.width,
-                "height": image.height,
-                "format": original_format,
-                "original_format": original_format,
-                "original_size_mb": round(original_size_mb, 2),
-                "output_size_mb": round(output_size_mb, 2),
-                "quality": quality,
-                "compression_method": compression_note
-            })
-            yield self.create_blob_message(
-                blob=buffer.read(),
-                meta={
-                    "filename": image_file.filename,
-                    "mime_type": image_file.mime_type
-                }
-            )
+            if output_size_mb >= original_size_mb:
+                compression_note = "Image cannot be compressed further"
+                yield self.create_text_message(f"{compression_note}.\n\nInput: Format={original_format}, Size={original_size_mb:.2f}M\nOutput: Format={original_format}, Size={original_size_mb:.2f}M (Original image returned)")
+                yield self.create_json_message({
+                    "width": image.width,
+                    "height": image.height,
+                    "format": original_format,
+                    "original_format": original_format,
+                    "original_size_mb": round(original_size_mb, 2),
+                    "output_size_mb": round(original_size_mb, 2),
+                    "quality": quality,
+                    "compression_method": compression_note
+                })
+                yield self.create_blob_message(
+                    blob=image_file.blob,
+                    meta={
+                        "filename": image_file.filename,
+                        "mime_type": image_file.mime_type
+                    }
+                )
+            else:
+                yield self.create_text_message(f"{compression_note}.\n\nInput: Format={original_format}, Size={original_size_mb:.2f}M\nOutput: Format={original_format}, Size={output_size_mb:.2f}M")
+                yield self.create_json_message({
+                    "width": image.width,
+                    "height": image.height,
+                    "format": original_format,
+                    "original_format": original_format,
+                    "original_size_mb": round(original_size_mb, 2),
+                    "output_size_mb": round(output_size_mb, 2),
+                    "quality": quality,
+                    "compression_method": compression_note
+                })
+                yield self.create_blob_message(
+                    blob=buffer.read(),
+                    meta={
+                        "filename": image_file.filename,
+                        "mime_type": image_file.mime_type
+                    }
+                )
 
         except Exception as e:
             yield self.create_text_message(f"Failed to compress image: {str(e)}")
