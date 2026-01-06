@@ -17,6 +17,10 @@ A powerful Dify plugin providing comprehensive **local** image processing capabi
 1. Download the image_toolbox plugin from Dify marketplace
 2. Install the plugin in your Dify environment
 3. Start processing your images immediately
+<img width="374" height="1154" alt="Chinese" src="https://github.com/user-attachments/assets/93fef92f-e98e-43ab-adc3-75902111f856" />
+<img width="348" height="1282" alt="English" src="https://github.com/user-attachments/assets/28f820e6-c1c4-461e-a13e-2055f8ea6455" />
+
+
 
 ## Core Features
 
