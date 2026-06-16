@@ -11,6 +11,17 @@ import requests
 class AddIconWatermarkTool(Tool):
     """Add icon watermark to images"""
 
+    @staticmethod
+    def _to_int(value: Any, default: int) -> int:
+        if value is None or value == "":
+            return default
+        return int(value)
+
+    @staticmethod
+    def _clamp(value: int, minimum: int, maximum: int) -> int:
+        return max(minimum, min(value, maximum))
+
+
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage]:
         try:
             image_file = tool_parameters.get("image_file")
@@ -63,12 +74,24 @@ class AddIconWatermarkTool(Tool):
             elif position == 'top_left':
                 x = 10
                 y = 10
+            elif position == 'top_right':
+                x = base_width - icon_width - 10
+                y = 10
             elif position == 'bottom_right':
                 x = base_width - icon_width - 10
                 y = base_height - icon_height - 10
+            elif position == 'bottom_left':
+                x = 10
+                y = base_height - icon_height - 10
+            elif position == 'custom':
+                x = self._to_int(tool_parameters.get("x"), 0)
+                y = self._to_int(tool_parameters.get("y"), 0)
             else:
                 x = base_width - icon_width - 10
                 y = base_height - icon_height - 10
+
+            x = self._clamp(x, 0, max(base_width - icon_width, 0))
+            y = self._clamp(y, 0, max(base_height - icon_height, 0))
             
             watermark_layer = Image.new('RGBA', base_image.size, (0, 0, 0, 0))
             watermark_layer.paste(icon, (x, y), icon)
@@ -89,7 +112,11 @@ class AddIconWatermarkTool(Tool):
             yield self.create_json_message({
                 "status": "success",
                 "message": "Icon watermark added successfully",
-                "original_format": base_format
+                "original_format": base_format,
+                "position": {
+                    "x": x,
+                    "y": y
+                }
             })
             
             yield self.create_blob_message(

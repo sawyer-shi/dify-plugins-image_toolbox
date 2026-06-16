@@ -4,13 +4,14 @@ A powerful Dify plugin providing comprehensive **local** image processing capabi
 
 ## Version Information
 
-- **Current Version**: v0.0.1
-- **Release Date**: 2026-01-02
+- **Current Version**: v0.0.2
+- **Release Date**: 2026-06-15
 - **Compatibility**: Dify Plugin Framework
 - **Python Version**: 3.12
 
 ### Version History
 - **v0.0.1** (2026-01-02): Initial version with watermark, resize, and format conversion features
+-**v0.0.2** (2026-06-15): add icon watermark custom position
 
 ## Quick Start
 
@@ -166,12 +167,17 @@ Add icon or logo watermarks to images.
   - `position`: The position of the watermark (optional, default: bottom_right)
     - `center`: Image center
     - `top_left`: Top left corner
+    - `top_right`: Top right corner
     - `bottom_right`: Bottom right corner (default)
+    - `bottom_left`: Bottom left corner
+    - `custom`: Custom pixel coordinates from the top-left corner
+  - `x`: Custom x coordinate in pixels (optional, default: 0, only used when `position` is `custom`)
+  - `y`: Custom y coordinate in pixels (optional, default: 0, only used when `position` is `custom`)
   - `opacity`: The opacity of the watermark (optional, default: 200, range: 0-255)
 - **Features**:
   - Supports both file upload and URL input
   - Flexible scaling based on image width
-  - Multiple positioning options
+  - Multiple positioning options and custom pixel coordinates
   - Maintains icon transparency
 
 ### 4. Image Resize Crop (image_resize_crop)

@@ -80,9 +80,47 @@ parameters:
           zh_Hans: "左上角"
         value: "top_left"
       - label:
+          en_US: "Top Right"
+          zh_Hans: "右上角"
+        value: "top_right"
+      - label:
           en_US: "Bottom Right"
           zh_Hans: "右下角"
         value: "bottom_right"
+      - label:
+          en_US: "Bottom Left"
+          zh_Hans: "左下角"
+        value: "bottom_left"
+      - label:
+          en_US: "Custom"
+          zh_Hans: "自定义"
+        value: "custom"
+  - name: x
+    label:
+      en_US: "X Coordinate"
+      zh_Hans: "X 坐标"
+    type: number
+    required: false
+    default: 0
+    min: 0
+    form: llm
+    human_description:
+      en_US: "The custom x coordinate in pixels from the left edge. Only used when position is custom."
+      zh_Hans: "自定义 X 坐标，单位为像素，从图片左侧开始计算。仅在 position 为 custom 时生效。"
+    llm_description: "The custom x coordinate in pixels from the left edge. Only used when position is custom."
+  - name: y
+    label:
+      en_US: "Y Coordinate"
+      zh_Hans: "Y 坐标"
+    type: number
+    required: false
+    default: 0
+    min: 0
+    form: llm
+    human_description:
+      en_US: "The custom y coordinate in pixels from the top edge. Only used when position is custom."
+      zh_Hans: "自定义 Y 坐标，单位为像素，从图片顶部开始计算。仅在 position 为 custom 时生效。"
+    llm_description: "The custom y coordinate in pixels from the top edge. Only used when position is custom."
   - name: opacity
     label:
       en_US: "Opacity"
